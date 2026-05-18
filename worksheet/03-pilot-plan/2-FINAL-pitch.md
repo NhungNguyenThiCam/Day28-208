@@ -1,5 +1,9 @@
 # 2 — FINAL: Pitch & AI Support Log
 
+## File deck để chấm điểm
+- PDF chính thức: `worksheet/03-pilot-plan/Day28-208-FINAL-5-slide-pitch.pdf`
+- Source Open Slide: `open-slide-workspace/slides/day28-208-final-pitch-deck/index.tsx`
+
 ## Phần 1: 5-slide Pitch (Nháp nội dung)
 
 ### Slide 1: Vấn đề & Người dùng
