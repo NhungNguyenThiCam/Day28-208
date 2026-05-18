@@ -1,91 +1,91 @@
----
-artifact: 5 — Solution Approach + 6 — Demo/Mockup/Flow (bản nộp phase Solution)
-bai-tap: Solution — chốt cách làm + cho stakeholder nhìn thấy
-phase: Double Diamond vòng 2 · ◆ siết (chốt 1 cách làm + 1 artifact trực quan)
-time: ~12 phút (xem deck để biết khung giờ chính xác trong buổi)
-input: 1-find-existing-solutions.md · 00-context.md · templates/demo-examples.md · prompts/05-demo-challenge.md
-nop-cuoi: Có — bản nộp của phase Solution (Part B + C · A3 mục Solution Approach + Demo/Mockup/Flow)
----
+# 2 — FINAL: Solution
 
-# 2 — FINAL: Solution Approach + Demo/Mockup/Flow
+## 1. Approach: BOOST
+- **Quyết định**: Sử dụng Gemini 2.5 Flash kết hợp kiến trúc RAG (Retrieval-Augmented Generation).
+- **Lý do (Decision Tree)**: Bài toán tra cứu thuật ngữ không phải là lợi thế cạnh tranh cốt lõi cần Build mô hình riêng, nhưng dữ liệu (Slide AI20k) là dữ liệu riêng tư. Hướng BOOST cho phép bảo mật dữ liệu mà vẫn tận dụng được trí thông minh của các model hàng đầu với chi phí API cực thấp ($0.03/conv).
 
-Mục tiêu: chốt cách làm cho Quick Win (Build / Buy / Boost / Partner), nói rõ data & ai review cần có, và tạo 1 bản vẽ trực quan để stakeholder *nhìn* được. Đây là nửa "siết lại" của [Double Diamond](https://www.thefountaininstitute.com/blog/what-is-the-double-diamond-design-process) vòng 2 và là bản nộp của phase Solution.
+## 2. Dữ liệu & Chuyên gia
+- **Dữ liệu**: 30 file PDF bài giảng module Foundation (Days 1-28) + 15 file Video Transcripts từ YouTube.
+- **Expert Review**: Anh Hùng (Support Coach) sẽ tham gia rà soát 50 lượt chat đầu tiên để tinh chỉnh Prompt, đảm bảo AI không trích dẫn nhầm ngữ cảnh bài học.
 
-Lý do làm bước này: hai cái bẫy. Một, "tự build" cho oai — trong khi 80–90% nhu cầu nội bộ chỉ cần Boost/Buy; tự build là quyết định khó rút lại nhất. Hai, chỉ nói bằng chữ — stakeholder không duyệt một đoạn văn, họ duyệt khi *nhìn thấy* flow. Không có bản vẽ → trượt Gate 4 dù lập luận tốt.
+## 3. Bản vẽ trực quan (Sequence Prompt Flow)
 
-Quy tắc: **bản vẽ trực quan là BẮT BUỘC; demo chạy được chỉ là điểm cộng.** *Demo đơn giản + lập luận chặt > demo đẹp + lập luận yếu.*
+```mermaid
+sequenceDiagram
+    participant S as Học viên
+    participant T as AI Tutor (LMS)
+    participant V as Vector Database (Slide/PDF)
+    participant R as Re-ranker (Ranking Layer)
+    participant L as Gemini 2.5 Flash
 
-## Quy trình 12 phút
-
-```text
-4 phút  — Phần A: chốt Build/Buy/Boost/Partner (decision tree + ego check)
-3 phút  — Phần B: data & ai review cần có
-5 phút  — Phần C: vẽ 1 artifact trực quan + đánh dấu chỗ người review
+    S->>T: "Backpropagation là gì?"
+    T->>V: Semantic Search (Top-k candidates)
+    V-->>R: Trả về k chunks tiềm năng
+    R-->>T: Chọn context tốt nhất (Similarity + Metadata filtered)
+    T->>L: [System Prompt] + [Ranked Context]
+    L-->>T: "Backpropagation là... [Nguồn: Slide 5, trang 10]"
+    T->>S: Hiện câu trả lời + Ảnh chụp slide trích dẫn
 ```
 
----
+## 4. Kiểm chứng
+- **Đã chắc**: Khả năng đọc PDF và trích xuất text của LLM hiện nay rất tốt.
+- **Chưa chắc**: Việc hiển thị Visual Citation (ảnh chụp slide) cần xử lý kỹ thuật keyframe extraction.
 
-## Phần A — Chốt cách làm
+## 5. Prompt Strategy & Scope Enforcement
 
-Đi decision tree, đừng chọn theo cảm giác:
+Để đảm bảo AI luôn ưu tiên bài học hiện tại và không trả lời kiến thức của các ngày sau (tránh gây nhiễu), nhóm áp dụng chiến lược 2 lớp:
 
+### A. Metadata Filtering (Lớp chặn dữ liệu)
+Mỗi đoạn dữ liệu (chunk) trong Vector Database sẽ được đính kèm metadata `day_number`. Khi học viên đặt câu hỏi, hệ thống tự động gán tham số `current_day` từ session của học viên vào câu lệnh truy vấn.
+
+**Logic truy vấn:**
+```json
+{
+  "query": "Backpropagation là gì?",
+  "filter": { "day_number": { "$lte": 5 } } 
+}
+```
+*(Ví dụ: Nếu SV đang ở Day 5, hệ thống chỉ tìm trong tài liệu từ Day 1 đến Day 5).*
+
+### B. System Prompt Design (Lớp chỉ dẫn AI)
+Sử dụng Prompt có cấu trúc "Role-Context-Constraint" để ép AI tập trung vào slide hiện tại.
+
+**Prompt mẫu cho Gemini 2.5 Flash:**
 ```text
-Bài này có phải LỢI THẾ CẠNH TRANH CỐT LÕI không?
- ├─ CÓ  → đội có AI engineer mạnh? CÓ → Build · KHÔNG → Boost
- └─ KHÔNG (chỉ là productivity layer) → có tool sẵn?
-          CÓ → Buy · KHÔNG → Boost (model sẵn + data riêng)
+ROLE: Bạn là Interactive Tutor của khóa học AI20k.
+CONTEXT: Học viên đang xem bài học [Day {{current_day}}: {{lesson_title}}].
+
+DATA:
+{{retrieved_chunks}}
+
+TASK:
+1. Ưu tiên giải thích thuật ngữ dựa trên slide của [Day {{current_day}}].
+2. Nếu không có trong ngày hiện tại, hãy tìm trong các ngày trước đó (Day < {{current_day}}).
+3. Nếu thông tin thuộc Day > current_day: Tuyệt đối không giải thích chi tiết. Hãy phản hồi ngắn gọn rằng đây là "nội dung sẽ học ở các bài sau" để duy trì mạch học (learning continuity).
+
+CONSTRAINTS:
+- Trích dẫn chính xác trang slide theo định dạng: [Nguồn: Slide {{day}}, Trang {{page}}].
+- Nếu thuật ngữ chưa từng xuất hiện trong context được cung cấp, hãy phản hồi: "Thuật ngữ này chưa có trong học liệu bạn đã trải qua. Bạn có muốn hỏi về nội dung nào khác trong bài hôm nay không?"
+
+TONE: Ngắn gọn, chuyên nghiệp, khuyến khích học viên đối chiếu slide.
 ```
 
-Câu hỏi phụ:
+### C. Fallback logic
+Áp dụng phân cấp phản hồi (Fallback hierarchy) để đảm bảo tính an toàn:
+1. **Similarity ≥ 0.8**: Trả lời đầy đủ + Trích dẫn (Visual Citation).
+2. **0.6 – 0.8**: Trả lời kèm cảnh báo ("Thông tin này có thể không đầy đủ, hãy đối chiếu thêm với tài liệu bài học").
+3. **< 0.6**: Từ chối giải nghĩa, yêu cầu học viên làm rõ câu hỏi hoặc gợi ý nút "Gửi câu hỏi cho Coach".
 
-- Nhóm chọn cách này vì *cần* hay vì *thích tự build*? Một câu thành thật.
-- Hướng nào ở file `1` (đã tìm được người làm rồi) khớp với cách này — "đi từ 5 lên"?
+## 6. Định nghĩa thành công (Success Metrics)
+Hệ thống được coi là vận hành tốt nếu đạt các ngưỡng sau:
+- **Median response latency**: < 30 giây.
+- **Citation correctness rate**: > 95% (Khớp đúng slide/timestamp theo đánh giá của chuyên gia).
+- **Tutor adoption rate**: > 70% học viên module Foundation sử dụng công cụ ít nhất 1 lần/tuần.
+- **Coach escalation reduction**: Giảm ≥ 40% khối lượng ticket FAQ trên Discord.
+- **Clarity score**: > 4/5 (Học viên đánh giá độ dễ hiểu của câu trả lời).
 
-### Trả lời
-
-- **Cách làm chốt**: Build / Buy / Boost / Partner
-- **Lý do CẦN (không phải thích), 2–3 câu**: [...]
-- **Vì sao KHÔNG "Build từ số 0"**: [...]
-- **Tool / API / vendor cần + ước lượng chi phí thô** (budget nhỏ, ưu tiên sẵn có): [...]
-
-## Phần B — Data & ai review (cách làm này cần gì để chạy được)
-
-| Cần gì | Có sẵn trong AI20k? | Trong lab dùng (mẫu/giả định) | Privacy? |
-|---|---|---|---|
-| Data: | | | |
-| Data: | | | |
-
-- **Output nào rủi ro cao** (sai gây hậu quả): [...]
-- **Ai review + bao nhiêu mẫu + pass/fail theo gì**: [...]
-- **Có cần citation / nói "không biết" khi thiếu nguồn không**: [...]
-
-## Phần C — Bản vẽ trực quan (BẮT BUỘC)
-
-Chọn **1** dạng nhẹ nhất đủ rõ (xem `templates/demo-examples.md`): mockup 2–3 màn hình · user flow trước/sau · prompt flow · agent flow · 1 cặp input–output thật. Vẽ tay / ASCII / bảng đều được.
-
-```text
-(vẽ artifact của nhóm vào đây)
-
-
-
-Chỗ con người review (output rủi ro cao) nằm ở:
-```
-
-Câu hỏi phụ — một người đóng vai stakeholder nhìn 20 giây: *hiểu user làm gì, nhận lại gì, không cần giải thích thêm không? Có chỗ nào "đẹp nhưng rỗng" không?*
-
----
-
-## Tổng kiểm tra trước khi sang `../03-pilot-plan/`
-
-| Hạng mục | Xong? |
-|---|---|
-| Cách làm có lý do CẦN, không phải "mặc định tự build" | / |
-| Nói rõ data cần + ai review output rủi ro cao | / |
-| Có ≥1 bản vẽ trực quan, người ngoài hiểu trong ~20 giây | / |
-| Có đánh dấu chỗ con người review | / |
-
-⚑ Coach kiểm tra ở Mốc 3: *"Stakeholder nhìn vào đâu để hiểu flow? Mockup/sketch/demo đâu?"* Chỉ nói bằng chữ = chưa qua.
-
-Sau bước này, mở `../03-pilot-plan/1-pilot-plan.md`.
-
-*Liên quan: handbook §A5+§A6 · `templates/demo-examples.md` · `prompts/05-demo-challenge.md`*
+## 7. Các kịch bản lỗi tiềm ẩn (Failure Modes)
+- **Retrieval noise**: Hệ thống trả về sai slide do thuật ngữ xuất hiện ở nhiều bối cảnh khác nhau -> Gây hiểu lầm.
+- **Chunking issue**: Cắt nhỏ tài liệu quá mức làm mất ngữ cảnh (context dilution) của các công thức phức tạp.
+- **Cross-lingual mismatch**: Query tiếng Việt không khớp với thuật ngữ chuyên ngành trong slide tiếng Anh.
+- **Over-strict scope**: Học viên bị từ chối trả lời dù câu hỏi có liên quan, gây ức chế (no-answer frustration).

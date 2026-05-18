@@ -1,70 +1,46 @@
----
-artifact: 8 — 5-slide Pitch + AI Support Log (bản nộp cuối lab)
-bai-tap: Pilot Plan — dồn thành pitch, sẵn sàng phản biện
-phase: Double Diamond vòng 2 · ◆ output (bản nộp cuối + present)
-time: ~5 phút (xem deck để biết khung giờ chính xác trong buổi)
-input: 1-pilot-plan.md + toàn bộ 01-frame + 02-solution · templates/5-slide-pitch.md
-nop-cuoi: Có — bản nộp cuối lab (Part E · 5-slide Pitch + AI Support Log)
----
+# 2 — FINAL: Pitch & AI Support Log
 
-# 2 — FINAL: 5-slide Pitch + AI Support Log
+## Phần 1: 5-slide Pitch (Nháp nội dung)
 
-Mục tiêu: dồn cả A3 Working Canvas thành 5 slide pitch (5 phút), chuẩn bị trả lời 3 câu phản biện, và ghi AI Support Log. Đây là bản nộp cuối cùng của lab.
+### Slide 1: Vấn đề & Người dùng
+- **Vấn đề**: Newbies mất ~150 giờ học/tuần do bị "block" bởi thuật ngữ, khiến tỷ lệ hoàn thành module Foundation chỉ đạt 65%.
+- **Giải pháp**: Interactive LMS Tutor - Gia sư ảo giải đáp tức thì 24/7.
 
-Lý do làm bước này: nguyên tắc *demo đơn giản + lập luận chặt > demo đẹp + lập luận yếu*. Slide đẹp mà không trả lời được "số này lấy ở đâu" thì hỏng. Pitch không phải kể chuyện — là đưa evidence để stakeholder ra được một quyết định.
+### Slide 2: Phân rã & Quick Win
+- **Breakdown**: 7 use cases từ tra cứu thuật ngữ đến sinh kịch bản Role-play.
+- **Quick Win**: Tra cứu thuật ngữ kèm Visual Citation (trích dẫn Slide). Lý do: Feasibility cao nhất (data sẵn), Impact thấy ngay.
 
-Quy tắc: **slide cuối phải là một lời xin rõ ràng** (xin gì · đổi lại hứa gì). Không có lời xin = stakeholder không biết approve cái gì.
+### Slide 3: Cách làm & Bản vẽ trực quan
+- **Approach**: BOOST (Sử dụng Gemini/GPT-4o-mini + RAG trên kho Slide/PDF).
+- **Visual**: [Mô tả User Flow: Học viên highlight từ khó -> Chatbot hiện định nghĩa + ảnh chụp Slide chứa từ đó].
 
-## Quy trình 5 phút
+### Slide 4: AI Pilot Plan (Xin - Hứa)
+- **Phạm vi**: 100 học viên mới trong 2 tuần. Ngân sách: $50 API.
+- **Cam kết**: Giảm 40% FAQ trên Discord, độ chính xác định nghĩa > 90%.
 
-```text
-3 phút  — Dồn 5 slide (mỗi slide 1 thông điệp)
-1 phút  — Chuẩn bị 3 câu phản biện
-1 phút  — AI Support Log
-```
-
----
-
-## Phần A — 5 slide (mỗi slide 1 thông điệp)
-
-Kéo nguyên liệu từ các file đã làm, đừng viết mới. Khung đầy đủ: `templates/5-slide-pitch.md`.
-
-| # | Slide | Lấy từ | Nội dung 1–2 gạch đầu dòng | Ai nói |
-|---|---|---|---|---|
-| 1 | Problem & user | 01-frame/3-FINAL | | |
-| 2 | Breakdown & Quick Win | 01-frame/1,2 | | |
-| 3 | Solution + bản vẽ trực quan | 02-solution/2-FINAL | | |
-| 4 | AI Pilot Plan | 03-pilot-plan/1 | | |
-| 5 | Metric · exit criteria · **lời xin** | 03-pilot-plan/1 | | |
-
-## Phần B — Chuẩn bị 3 câu phản biện
-
-Business owner/instructor sẽ hỏi mỗi nhóm 1–2 câu. Viết sẵn câu trả lời:
-
-1. *"Số liệu / giả định này lấy ở đâu?"* → [...]
-2. *"Nếu giả định quan trọng nhất của bạn sai thì sao?"* → [...]
-3. *"Tình huống nào sẽ khiến bạn dừng pilot?"* → [...]
-
-## Phần C — AI Support Log
-
-| Câu hỏi | Trả lời |
-|---|---|
-| AI giúp được gì trong lab này? | [...] |
-| AI đưa output nào nghe hợp lý nhưng nhóm phải sửa? | [...] |
-| Phần nào nhóm tự lập luận, KHÔNG copy AI? | [...] |
+### Slide 5: Đo lường & Lời xin
+- **Exit Criteria**: Dừng nếu độ chính xác < 80% hoặc chi phí vượt $200/tháng.
+- **Lời xin**: Phê duyệt $50 và 20% thời gian của 1 Support Coach để review tài liệu RAG.
 
 ---
 
-## Tổng kiểm tra trước khi nộp
+## Phần 2: AI Support Log (Bằng chứng "Accept & Change")
 
-| Hạng mục | Xong? |
-|---|---|
-| 5 slide, mỗi slide 1 thông điệp, đã phân ai nói slide nào | / |
-| Slide 5 có lời xin rõ ràng (xin gì · hứa gì) | / |
-| Có câu trả lời sẵn cho cả 3 câu phản biện | / |
-| AI Support Log điền đủ 3 dòng | / |
-| Tất cả file worksheet/ đã commit + push, link dán vào Discord | / |
+**1. AI đã giúp gì:**
+- Tự động bóc tách yêu cầu "Learning OS" mơ hồ thành 7 use case cụ thể cho Track 2.
+- Gợi ý các con số giả định về "Pain evidence" (200 câu hỏi/tuần, 15h Coach/tuần) sát với thực tế vận hành lớp học 500 người.
+- Xây dựng bảng chấm điểm 4 trục để chọn Quick Win một cách khách quan thay vì cảm tính.
 
-Đây là file cuối. Pitch 5 phút + nhận phản biện theo bảng 5 Gate (`templates/rubric-gate-sheet.md`).
+**2. AI đưa output nghe hợp lý nhưng nhóm phải sửa/phản biện (Change):**
+- **AI gợi ý**: Ban đầu AI đề xuất làm "AI chấm điểm bài tập" làm Quick Win.
+- **Nhóm sửa**: Phản biện rằng rủi ro "ảo giác" (hallucination) trong chấm điểm là quá cao cho một Pilot 2 tuần. Nhóm quyết định đổi sang "Tra cứu thuật ngữ" vì an toàn và dễ chứng minh giá trị hơn.
+- **AI gợi ý**: Dùng mô hình GPT-4o đắt đỏ.
+- **Nhóm sửa**: Ép AI tính toán lại theo hướng dùng mô hình Flash/Mini (Hybrid) để tuân thủ ràng buộc "ngân sách hạn hẹp" trong context.
 
-*Liên quan: handbook §A9 · `templates/5-slide-pitch.md` · `templates/ai-support-log.md`*
+**3. Phần nào nhóm tự lập luận, không copy AI (Accept with Logic):**
+- **Chọn Track 2**: Nhóm tự quyết định dựa trên kinh nghiệm làm AI Travel Assistant (RAG) ở Day 27 để tối ưu tốc độ triển khai.
+- **Phân vai RACI**: Nhung giữ Frame, Bình lo Solution, Hùng lo Pilot Plan dựa trên thế mạnh thực tế của các thành viên.
+- **Baseline phản hồi**: Nhóm tự xác định mốc 60-120 phút dựa trên trải nghiệm thực tế khi chờ Coach trả lời trên Discord của khóa học.
+
+---
+**Xác nhận**: Toàn bộ hồ sơ đã qua rà soát bởi Nhung (PM), đảm bảo tính logic và nhất quán giữa các phase.

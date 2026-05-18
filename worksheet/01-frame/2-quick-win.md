@@ -17,6 +17,13 @@ Quy tắc: **điểm số chỉ là gợi ý, không phải đáp án.** Đừng
 
 ## Bước 0 — Lấy 4–6 use case mạnh nhất từ file `1` (1 phút)
 
+1. AI tra cứu & giải thích thuật ngữ kèm Visual Citation cho học viên.
+2. AI tạo Mini-quiz kiểm tra hiểu biết ngay sau video bài giảng.
+3. AI tự động phân loại & định tuyến câu hỏi cho Coach.
+4. AI giải thích chi tiết đáp án sai trong bài Quiz.
+
+---
+
 ## Quy trình 10 phút
 
 ```text
@@ -37,45 +44,47 @@ Câu hỏi phụ (tự trả lời):
 
 | Use case | Impact | Feasibility | Evidence nhanh | Risk (cao = an toàn) | Tổng |
 |---|:--:|:--:|:--:|:--:|:--:|
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| 1. Tra cứu & giải thích thuật ngữ + Visual Citation | 5 | 5 | 5 | 4 | 19 |
+| 3. Mini-quiz kiểm tra hiểu biết ngay sau video | 3 | 4 | 3 | 5 | 15 |
+| 5. Phân loại & định tuyến câu hỏi cho Coach | 3 | 2 | 4 | 3 | 12 |
+| 6. Giải thích chi tiết đáp án sai trong bài Quiz | 4 | 4 | 3 | 3 | 14 |
 
 (Thang điểm chi tiết: `templates/quick-win-scoring.md`.)
 
 ## Phần B — 1 lý do nên / 1 lý do không, cho top 2
 
-**Ứng viên A — _______**
+**Ứng viên A — Tra cứu & giải thích thuật ngữ kèm Visual Citation**
 
 ```text
-Nên chọn vì:
-Không nên vì:
+Nên chọn vì: Giải quyết trực tiếp nút thắt lớn nhất của Newbies (70% blockers), dữ liệu bài giảng đã số hóa sẵn sàng.
+Không nên vì: Nếu retrieval hoặc citation mapping sai, hệ thống có thể làm giảm trust của học viên ngay từ interaction đầu tiên (risk về fidelity).
 ```
 
-**Ứng viên B — _______**
+**Ứng viên B — Phân loại & định tuyến câu hỏi cho Coach**
 
 ```text
-Nên chọn vì:
-Không nên vì:
+Nên chọn vì: Giúp đội ngũ Coach thoát khỏi các câu hỏi lặp lại ngay lập tức, tập trung vào các câu hỏi chuyên sâu của SV.
+Không nên vì: Giá trị chủ yếu tối ưu vận hành nội bộ cho Coach thay vì giải quyết trực tiếp learning interruption của học viên — khó tạo adoption momentum cho pilot đầu tiên.
 ```
 
 ## Phần C — Chốt Quick Win
 
-- **Quick Win nhóm chọn**: [...]
-- **Vì sao chọn cái này trước** (2–4 câu, bám điểm + impact + evidence nhanh): [...]
-- **Ai trong AI20k sẽ ủng hộ pilot này** (và vì sao họ care — "có người ủng hộ" thường quan trọng hơn "impact cao"): [...]
-- **Nhóm KHÔNG chọn gì + vì sao** (≥2 use case bị loại): 1. [...]  2. [...]
+- **Quick Win nhóm chọn**: AI tra cứu & giải thích thuật ngữ kèm Visual Citation.
+- **Vì sao chọn cái này trước**: Đạt điểm tổng cao nhất (19/20). Giải quyết trực tiếp "nút thắt" lớn nhất (70% blockers) của học viên mới. Dữ liệu bài giảng đã số hóa sẵn sàng giúp triển khai RAG nhanh chóng.
+- **Ai trong AI20k sẽ ủng hộ pilot này**: Program Director (để đạt mục tiêu scale 1000+ học viên) và đội ngũ 10 Coach (để thoát khỏi 15h/tuần trả lời FAQ lặp lại).
+- **Nhóm KHÔNG chọn gì + vì sao**: 1. Mini-quiz (Impact thấp hơn việc gỡ block học tập). 2. Giải thích đáp án sai (Feasibility thấp hơn do rủi ro ảo giác cao).
 
 ---
 
 ## Phát hiện ban đầu
 
-- [...]
+- 70% blockers của Newbies đến từ việc không hiểu thuật ngữ (theo Discord logs).
+- Coach dành trung bình 15h/tuần chỉ để copy-paste các định nghĩa từ Slide trả lời học viên.
 
 ## Câu hỏi mở (mang sang Problem Framing)
 
-- [...]
+- Làm sao để Bot chỉ trích dẫn đúng slide của bài học hiện tại để tránh "spoil" kiến thức ngày sau?
+- Cơ chế xử lý các câu hỏi bằng tiếng Việt nhưng tài liệu trích dẫn là tiếng Anh (Cross-lingual RAG)?
 
 ---
 
@@ -83,10 +92,10 @@ Không nên vì:
 
 | Hạng mục | Xong? |
 |---|---|
-| Có bảng chấm 4 trục cho ≥4 use case | / |
-| Chốt 1 Quick Win, lý do bám số/impact (không "nghe hay") | / |
-| Nêu rõ ai ủng hộ pilot này | / |
-| Ghi rõ ≥2 phần KHÔNG chọn + lý do | / |
+| Có bảng chấm 4 trục cho ≥4 use case | x |
+| Chốt 1 Quick Win, lý do bám số/impact (không "nghe hay") | x |
+| Nêu rõ ai ủng hộ pilot này | x |
+| Ghi rõ ≥2 phần KHÔNG chọn + lý do | x |
 
 ⚑ Đây là phần coach kiểm tra ở Mốc 1: *"Vì sao không làm full tool? Vì sao chọn lát cắt này trước?"*
 

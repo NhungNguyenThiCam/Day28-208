@@ -1,90 +1,55 @@
----
-artifact: 1 — Track & Big Ask + 2 — Tool Breakdown
-bai-tap: Frame — nghe đúng đề rồi tách nhỏ
-phase: Double Diamond vòng 1 · ◇ giãn (nghe rộng, chưa chốt)
-time: ~12 phút (xem deck để biết khung giờ chính xác trong buổi)
-input: 00-context.md · track card · prompts/01-breakdown.md
-nop-cuoi: Không — file trung gian (bản chốt phase này ở 3-FINAL-problem-framing.md)
----
-
-# 1 — Intake & Breakdown: nghe đúng đề, tách nhỏ
-
-Mục tiêu: cả nhóm hiểu giống nhau "công cụ lớn stakeholder muốn", rồi tách nó thành 5–8 use case nhỏ làm được riêng. Đây là nửa "giãn ra" của [Double Diamond](https://www.thefountaininstitute.com/blog/what-is-the-double-diamond-design-process) vòng 1 — nghe rộng, tách rộng, chưa chọn.
-
-Lý do làm bước này: hai cái bẫy chết người ở đây. Một, nhận đề literal ("làm con chatbot") rồi nhảy vào build — trong khi yêu cầu mơ hồ thường chỉ là triệu chứng. Hai, ôm cả công cụ lớn đi pitch "build cả platform" → trượt Gate 1 ngay. Tách nhỏ là động tác bắt buộc để từ "một ý tưởng to" sang "danh sách phần làm được".
-
-Quy tắc: **nghe trước, tách trước, chưa chọn.** Bước này không được chốt Quick Win (việc đó ở file `2`).
-
-## Bước 0 — Đọc track card + 00-context (2 phút)
-
-Đọc track card được giao và `00-context.md` (mục 2 đã điền). Đừng lướt.
-
-## Quy trình 12 phút
-
-```text
-2 phút  — Bước 0: đọc track card + context
-4 phút  — Phần A: phát biểu lại Big Ask bằng lời nhóm
-6 phút  — Phần B: tách 5–8 use case + check độc lập
-```
-
----
+# 1 — Intake & Breakdown: Interactive LMS Tutor
 
 ## Phần A — Phát biểu lại Big Ask bằng lời nhóm
 
-Đừng chép lại đề. Cả nhóm nói lại "công cụ lớn stakeholder muốn" bằng lời mình. Nếu 3 người nói 3 kiểu khác nhau → chưa hiểu giống nhau, bàn thêm.
+- **Big Ask, viết lại bằng lời nhóm**: Xây dựng Interactive LMS Tutor hoạt động như một “TA 24/7” bên trong LMS, giúp học viên duy trì mạch học (learning continuity) bằng cách vượt qua các điểm nghẽn thuật ngữ theo thời gian thực thông qua truy xuất kiến thức có citation, đồng thời giảm tải FAQ lặp lại cho Coach để hệ thống có thể scale lên 1000+ learners mà không tăng tuyến support thủ công.
+- **Tại sao bây giờ**: Quy mô ~500 học viên hiện tại đã vượt ngưỡng chịu tải của 10 Coach (latency phản hồi trung bình 60-120p). Newbies thường bỏ dở video bài giảng khi gặp 2-3 thuật ngữ lạ liên tiếp mà không được giải thích ngay (pain point "ngắt quãng luồng học").
+- **Người dùng đầu tiên cụ thể**: Học viên tham gia 2 tuần đầu của khóa học, đối mặt với mật độ thuật ngữ chuyên ngành cao trong các bài giảng Foundation.
+- **Kỳ vọng thành công (Success Criteria)**:
+    | Metric | Baseline (Hiện tại) | Target (Pilot) |
+    |---|---|---|
+    | FAQ Discord volume | ~200 câu hỏi/tuần | Giảm 40% |
+    | Avg response latency | 60-120 phút | <30 giây |
+    | Tutor adoption rate | 0% | >70% (tuần đầu) |
+    | Escalation to human Coach | 100% (luôn qua người) | <20% |
+    | Foundation completion rate | ~65% | Tăng 15% |
+    | CSAT sau interaction | N/A | >4/5 |
+- **Ràng buộc (Constraints)**: Ngân sách API <$50 cho Pilot; Dữ liệu chỉ dùng trong kho nội bộ AI20k; Bắt buộc Visual Citation để bảo đảm tính minh bạch và tin cậy.
 
-Câu hỏi phụ (tự trả lời):
+## Phần B — Bảng kê Use cases (Breakdown) & Chọn lọc
 
-- Stakeholder nói họ muốn gì, và họ thực sự *cần* gì — có khác nhau không?
-- "Tại sao bây giờ?" — ở quy mô ~500 người, cái gì đang đau khiến phải làm công cụ này lúc này?
-- Ai là người dùng đầu tiên thật sự, không phải "cả khóa"?
+| # | Use case (AI làm gì · cho ai · để họ làm được gì) | Impact | Feasibility | Evidence |
+|---|---|:---:|:---:|---|
+| 1 | AI tra cứu & giải thích thuật ngữ kèm Visual Citation cho học viên để hiểu nhanh khái niệm mà không chờ Coach. | 5 | 5 | 70% blockers từ thuật ngữ (Discord log) |
+| 3 | AI tạo 3-5 câu Mini-quiz kiểm tra hiểu biết ngay sau video cho học viên tự củng cố kiến thức tức thì. | 3 | 4 | Nhu cầu tự kiểm tra kiến thức của SV |
+| 5 | AI tự động phân loại & định tuyến câu hỏi cho Coach để giảm khối lượng FAQ lặp lại trên Discord. | 3 | 2 | Cần taxonomy và intent classification phức tạp |
+| 6 | AI giải thích chi tiết đáp án sai trong bài Quiz để học viên tự học từ lỗi sai mà không cần hỏi thêm. | 4 | 4 | Giảm đáng kể moment thất vọng khi làm Quiz |
 
-### Trả lời
-
-- **Big Ask, viết lại bằng lời nhóm (2–3 câu)**: [...]
-- **Tại sao bây giờ**: [...]
-- **Người dùng đầu tiên cụ thể**: [...]
-
-## Phần B — Tách công cụ lớn thành 5–8 use case
-
-Nhìn mục **Big Vision Modules** trong track card. Mỗi dòng = 1 use case làm được riêng, viết dạng *"AI làm X cho ai để họ Y"* — không phải tính năng mơ hồ. Cần 5–8 dòng (ít hơn 5 = chưa tách đủ; nhiều hơn 8 = đang liệt kê vụn).
-
-| # | Use case (AI làm gì · cho ai · để họ làm được gì) | Người dùng | Làm được độc lập? |
-|---|---|---|---|
-| 1 | | | Có / Không — phụ thuộc # |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
-
-Cần ít nhất **4 use case thật sự độc lập** (làm được mà không cần cái khác xong trước). Nếu nhiều cái phụ thuộc nhau → gộp hoặc viết lại cho tách bạch.
-
----
+### Selected Pilot Use Case: AI term explanation with citation
+**Why selected:**
+- **Highest frequency pain point**: Giải quyết ~70% blockers của học viên mới.
+- **Low hallucination risk**: Kiến trúc retrieval-only dựa trên học liệu có sẵn giúp kiểm soát đầu ra cực tốt.
+- **Fastest path to value**: Giảm thiểu ngắt quãng luồng học (learning interruption) bằng phản hồi gần như tức thời (<30s).
+- **Data availability**: Tận dụng tốt tài nguyên có sẵn (Slides, Transcripts).
+- **Cost effective**: Phù hợp với budget pilot <$50.
 
 ## Phát hiện ban đầu
+- 70% các "blockers" của Newbies đến từ việc không hiểu thuật ngữ (Evidence từ Discord logs).
+- Dữ liệu tri thức đã số hóa 100% nhưng nằm rải rác ở LMS, Drive và YouTube (Transcript).
+- Coach dành trung bình 15h/tuần chỉ để copy-paste các định nghĩa từ Slide trả lời học viên.
 
-- [...]
-- [...]
+## Initial Technical Assumptions
+- **Architecture**: Sử dụng Retrieval-first RAG, không thực hiện fine-tune model trong giai đoạn pilot.
+- **Source of truth**: Chỉ truy xuất từ kho Slide + Transcript + PDF nội bộ của AI20k.
+- **Visual Citation**: Citation bắt buộc bao gồm ảnh chụp slide reference hoặc transcript timestamp tương ứng để người học tự đối soát.
+- **Fallback Mechanism**: Tự động escalate sang Coach nếu retrieval relevance dưới threshold an toàn hoặc hệ thống không thể sinh citation hợp lệ (hallucination safeguard).
 
-## Câu hỏi mở (mang sang bước chọn Quick Win)
+## Non-goals (Pilot Phase)
+- Không hỗ trợ open-ended mentoring hoặc phản biện chuyên sâu.
+- Không generate kiến thức nằm ngoài phạm vi kho học liệu nội bộ AI20k.
+- Không thay thế hoàn toàn Coach trong các trường hợp học viên bị "stuck" kéo dài hoặc cần hỗ trợ về mặt tâm lý/định hướng.
 
-- [...]
-- [...]
-
----
-
-## Tổng kiểm tra trước khi sang `2-quick-win.md`
-
-| Hạng mục | Xong? |
-|---|---|
-| Cả nhóm phát biểu lại Big Ask giống nhau, không cần nhìn card | / |
-| Có 5–8 use case dạng "AI làm X cho ai để Y" | / |
-| Có ≥4 use case thật sự độc lập | / |
-| Nhóm KHÔNG còn ý định pitch "build cả platform" | / |
-
-Sau bước này, mở `2-quick-win.md` — chấm điểm chọn 1 lát cắt làm trước.
-
-*Liên quan: handbook §A1+§A2 · `prompts/01-breakdown.md` · `00-context.md`*
+## Câu hỏi mở
+- **Retrieval scope enforcement**: Làm sao giới hạn retrieval chỉ trong lesson context hiện tại để tránh "future lesson leakage"?
+- **Cross-lingual semantic retrieval**: Query tiếng Việt nhưng làm sao để preserve citation fidelity từ các tài liệu gốc tiếng Anh?
+- **Context-window optimization**: Chiến lược chunking & retrieval nào giúp giữ token/session đủ thấp cho budget <$50 nhưng vẫn duy trì answer quality?

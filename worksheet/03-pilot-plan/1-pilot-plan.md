@@ -35,40 +35,52 @@ Câu hỏi phụ (tự trả lời):
 
 ### Trả lời
 
-1. **Tóm vấn đề** (1 câu, từ Problem Framing): [...]
-2. **Cách làm + lý do** (từ 02-solution, 1 câu): [...]
-3. **Scope pilot**: phục vụ ai · bao nhiêu người · bao lâu · mấy phase: [...]
-4. **Người**: nhóm làm · ai review output rủi ro cao · ai có quyền quyết approve/dừng: [...]
-5. **Data**: dùng data gì (mẫu/giả định) · cơ chế privacy/citation: [...]
-6. **Budget** (tách hạng mục): API/tool [...] · thời gian người [...] · hạng mục ẩn (training, maintenance) [...]
-7. **Timeline + cổng giữa phase**: Phase 1 (… tuần) … → cổng … · Phase 2 … : [...]
-8. **Metrics** (SMART + baseline + ngưỡng + ai đo):
+1. **Tóm vấn đề**: Học viên "Newbie" bị gián đoạn luồng học do không hiểu thuật ngữ (block ~60 phút), dẫn đến giảm learning continuity và làm giảm ~15% completion rate module Foundation.
+2. **Cách làm + lý do**: Hướng BOOST - Sử dụng Gemini 2.5 Flash kết hợp RAG trên 30 file PDF bài giảng để trả lời tức thì kèm Visual Citation; lý do chọn vì chi phí rẻ ($0.03/conv) và dữ liệu tri thức của AI20k đã sẵn sàng.
+3. **Scope pilot**: Phục vụ 100 học viên đăng ký mới · Trong 2 tuần liên tiếp của module Foundation · Gồm 2 phase (Phase 1: 20 học viên test nội bộ; Phase 2: 80 học viên dùng thật). Scale condition: Phase 2 chỉ mở nếu Phase 1 đạt Accuracy ≥ 90% và Citation correctness ≥ 90%.
+4. **Người**: Nhóm 208 thực hiện (Nhung PM, Bình Dev, Hùng Pilot) · Anh Hùng (Support Coach) review output rủi ro cao · Program Director có quyền quyết dừng/tiếp tục.
+5. **Data**: 30 file PDF bài giảng Days 1-28 + 15 file Video Transcripts · Cơ chế Citation: Trả lời kèm ảnh chụp trang Slide và link Timestamp video tương ứng để SV tự kiểm chứng.
+6. **Budget**: 
+    - API (Gemini + Tavily Search): $50 (Assumption: ~2,000 sessions × avg 1,000 tokens/session → within Gemini Flash cost envelope ($0.03/conv equivalent)).
+    - Nhân sự (Expert Review): 4 giờ/tuần của 1 Support Coach.
+    - Infra: $0 (Tận dụng server LMS hiện có).
+7. **Timeline + cổng giữa phase**: 
+    - Tuần 1: Setup VectorDB, tinh chỉnh Prompt và Unit test nội bộ 20 người.
+    - Cổng 1 (Thứ 6): Accuracy nội bộ > 90% mới mở Phase 2.
+    - Tuần 2: Mở rộng cho 80 học viên dùng thật trên LMS.
+8. **Metrics**:
 
-| Metric | Đo bằng gì · ai đo | Baseline | Ngưỡng đạt |
-|---|---|---|---|
-| | | | |
-| | | | |
+**North Star Metric:**
+- Completion rate: Report LMS (Nhung đo) | Baseline 65% | Ngưỡng đạt +15%
 
-   Leading indicator (biết kết quả sớm trong 1–2 tuần): [...]
+**Guardrail Metrics:**
+- Accuracy: Phase 1 internal test | Ngưỡng đạt ≥ 90%
+- Citation correctness: Expert review 50 mẫu (Hùng đo) | Ngưỡng đạt ≥ 90%
+- Latency: Log hệ thống (Bình đo) | Baseline 60 phút | Ngưỡng đạt < 30 giây
 
-9. **Exit criteria** (định trước, ≥2 mức):
+**Operational Metrics:**
+- FAQ reduction: Đếm ticket Discord (Nhung đo) | Baseline 200 Q/tuần | Ngưỡng đạt < 120 Q/tuần (-40%)
+- Retrieval precision: Log VectorDB (Bình đo) | Ngưỡng đạt ≥ 90% (Top-1 match)
+
+   Leading indicator: Tỷ lệ SV bấm nút "Hữu ích" ngay sau khi Bot giải nghĩa đạt > 70% trong 3 ngày đầu.
+
+9. **Exit criteria**:
 
 | Mức | Điều kiện | Hành động | Ai có quyền dừng |
 |---|---|---|---|
-| Cảnh báo | | theo dõi / tối ưu | |
-| Nghiêm trọng | | dừng pilot | |
+| Cảnh báo | Accuracy < 85% hoặc tỷ lệ SV phàn nàn > 15% | Tạm ngắt luồng AI, rà soát lại RAG Chunks & Prompt | Nhung (PM) |
+| Nghiêm trọng (Kỹ thuật) | Lỗi hệ thống kéo dài hoặc chi phí vượt định mức | Technical shutdown | Bình (Dev Lead) |
+| Nghiêm trọng (Sản phẩm) | AI trả lời sai kiến thức cốt lõi hoặc lộ dữ liệu PII | Dừng Pilot ngay lập tức, fallback về quy trình thủ công | Program Director |
 
-   *Liên hệ 2 Red Flag ở `00-context.md`: exit criteria có chặn được chúng không?*
-
-10. **Adoption** (tool không ai dùng = $0): ai dùng đầu tiên · workflow đổi ở đâu · ai train/support · nếu không ai dùng thì sao: [...]
+10. **Adoption**: 100 học viên dùng đầu tiên · Workflow: Highlight từ khó -> Nút "Hỏi AI" · **Primary adoption trigger:** Nút "Cần trợ giúp?" tự động hiện sau 20-30s pause tương tác (Stuck detection) · Nhung train SV qua video 2 phút · Nếu SV không dùng, Coach chủ động dẫn dắt SV vào bot qua các câu hỏi FAQ.
 
 ---
 
 ## Tự phản biện
 
-- Budget thiếu hạng mục ẩn nào không?
-- Exit criteria đủ mạnh để THẬT SỰ dừng, hay chỉ trên giấy?
-- Giả định quan trọng nhất sai → plan gì?
+- Budget đã bao gồm API và thời gian expert review, chưa tính chi phí server lưu trữ vector (đang tận dụng hạ tầng sẵn có).
+- Exit criteria có sự phân quyền rõ ràng cho Program Director, đảm bảo tính thực thi nếu rủi ro nghiêm trọng xảy ra.
+- Giả định quan trọng: SV sẽ chủ động dùng bot. Nếu SV không dùng, plan B là Coach chủ động dẫn dắt SV vào bot qua các câu hỏi FAQ trên Discord.
 
 ---
 
@@ -76,11 +88,11 @@ Câu hỏi phụ (tự trả lời):
 
 | Hạng mục | Xong? |
 |---|---|
-| Tóm vấn đề trong 1 câu | / |
-| Budget tách hạng mục, không "miscellaneous" | / |
-| Metric có baseline + ngưỡng + ai đo | / |
-| Exit criteria có người có quyền thực thi (≥2 mức) | / |
-| Adoption: chỉ rõ ai dùng đầu tiên (không "cả khóa") | / |
+| Tóm vấn đề trong 1 câu | x |
+| Budget tách hạng mục, không "miscellaneous" | x |
+| Metric có baseline + ngưỡng + ai đo | x |
+| Exit criteria có người có quyền thực thi (≥2 mức) | x |
+| Adoption: chỉ rõ ai dùng đầu tiên | x |
 
 ⚑ Coach kiểm tra ở Mốc 4: *"Xin gì? Hứa gì? Đo gì? Dừng khi nào?"*
 

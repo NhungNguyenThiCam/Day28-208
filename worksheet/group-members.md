@@ -1,19 +1,7 @@
----
-title: Group members — Day 28 lab
-section: Điền đầu buổi
-format: Nhóm 3
----
+# Thành viên nhóm
 
-# Group members
+Dưới đây là danh sách các thành viên thực hiện dự án AI Pilot Plan:
 
-- **Tên nhóm / mã nhóm**: [...]
-- **Track được giao**: [...]
-- **Repo GitHub (public)**: [...]
-
-| # | Họ tên | Vai chính trong lab |
-|---|---|---|
-| 1 | | giữ Problem Framing (01-frame) |
-| 2 | | lo Solution + bản vẽ trực quan (02-solution) |
-| 3 | | dựng AI Pilot Plan + pitch (03-pilot-plan) |
-
-> Vai chính = người chịu trách nhiệm chốt phần đó, không phải người duy nhất làm. Cả nhóm vẫn cùng bàn mọi bước. Khi pitch, phân ai nói slide nào ghi ở `03-pilot-plan/2-FINAL-pitch.md`.
+1. **Nguyễn Thị Cẩm Nhung** (2A202600208) - **Vai trò:** giữ Problem Framing (01-frame)
+2. **Nguyễn Thanh Bình** (2A202600484) - **Vai trò:** lo Solution + bản vẽ trực quan (02-solution)
+3. **Nguyễn Hoàng Việt Hùng** (2A202600164) - **Vai trò:** dựng AI Pilot Plan + pitch (03-pilot-plan)

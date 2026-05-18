@@ -1,115 +1,31 @@
----
-artifact: 5 — Solution Approach (phần khám phá)
-bai-tap: Solution — tìm lời giải đã có sẵn trước khi tự xây
-phase: Double Diamond vòng 2 · ◇ giãn (mở hết lựa chọn, chưa chốt)
-time: ~8 phút (xem deck để biết khung giờ chính xác trong buổi)
-input: 01-frame/3-FINAL-problem-framing.md · 00-context.md · prompts/04-find-solutions.md
-nop-cuoi: Không — file trung gian (bản chốt ở 2-FINAL-solution.md)
----
+# 1 — Find Existing Solutions
 
-# 1 — Find existing solutions (đừng xây lại từ số 0)
+## Pattern: Knowledge Retrieval with Citation (RAG)
 
-Mục tiêu: trước khi quyết Build / Buy / Boost / Partner, nhóm phải biết bài này đã có ai giải ở chỗ khác chưa, và họ giải bằng cách nào. Đây là nửa "giãn ra" của [Double Diamond](https://www.thefountaininstitute.com/blog/what-is-the-double-diamond-design-process) vòng 2 — mở hết các lời giải đang tồn tại, chưa chốt cái nào.
+| Tầng | Giải pháp | Bài học áp dụng |
+|---|---|---|
+| Map | Stripe Docs AI / Notion Q&A | Retrieval-first architecture giúp tăng trust vì mọi câu trả lời đều truy xuất được nguồn gốc từ tài liệu chính thống. |
+| Tiền lệ | Intercom Fin AI Agent | Chỉ trả lời khi retrieval confidence vượt threshold an toàn; tự động fallback sang human support khi Knowledge Base không đủ chắc chắn. |
+| Phản chứng | Air Canada chatbot | AI-generated policy claims không có grounding có thể gây mất trust và liability. Citation bắt buộc là control mechanism sống còn, không phải UI decoration. |
 
-Lý do làm bước này: đây là chỗ nhiều nhóm hỏng mà không biết. Hỏng vì nhảy thẳng vào "tự build" cho oai, trong khi 80–90% nhu cầu nội bộ chỉ cần Boost hoặc Buy. Hỏng vì không hỏi "ai làm rồi" nên đi lại từ số 0. Gần như bài nào cũng đã có người giải ở một ngành khác — không thấy thì phí cả pilot.
+## Vì sao RAG phù hợp với bài toán này?
+- **Knowledge Retrieval Focus**: Vấn đề trọng tâm là tra cứu tri thức trong phạm vi hẹp (bounded domain), không phải lý luận (reasoning) mở.
+- **Existing Assets**: Tận dụng tốt Source-of-truth đã có sẵn dưới dạng slide, transcript và tài liệu PDF chính thống của AI20k.
+- **Hallucination Safeguard**: Nội dung học thuật cần chính xác tuyệt đối; RAG giúp grounding câu trả lời vào dữ liệu thực tế thay vì để mô hình tự sinh.
+- **Context-Bound Queries**: Câu hỏi của học viên thường ngắn, xoay quanh các khái niệm trong bài và dễ dàng đối soát bằng citation.
 
-Quy tắc: **không có nguồn = giả định.** Mỗi cái AI/web nói ra, hỏi lại "lấy ở đâu?". Không chỉ được nguồn thì đánh dấu 🧮 (giả định để giảng), đừng xài như fact.
+## Hướng rút gọn cho Pilot (Smallest Deployable Architecture)
+Thay vì xây dựng một hệ thống quản lý học tập (LMS) hoàn chỉnh, nhóm chọn **“retrieval-first assistant”** như lát cắt nhỏ nhất để chứng minh giá trị AI nhanh nhất.
+- **Model Strategy**: Gemini 2.5 Flash phù hợp cho Pilot nhờ context window lớn và chi phí thấp, hỗ trợ retrieval trên nhiều tài liệu bài giảng cùng lúc. Tuy nhiên, nhóm vẫn cần thực hiện chunking và retrieval filtering để đảm bảo citation fidelity (độ khớp trích dẫn) và tối ưu hóa token cost thay vì nạp thô dữ liệu.
+- **Smallest Valuable Slice**: Pilot sẽ tập trung vào tra cứu thuật ngữ theo thời gian thực từ 30 file bài giảng Foundation kèm Visual Citation. Các tính năng phức tạp như quiz generation hay coaching automation sẽ được lùi lại các giai đoạn sau.
 
-## Bước 0 — Bài này thực ra là dạng bài gì? (2 phút)
+## Build vs Buy Reasoning
+- **No Foundation Building**: Không xây dựng hay fine-tune mô hình riêng để tiết kiệm thời gian và chi phí (Fastest path to Pilot).
+- **Strategic Value**: Giá trị cốt lõi của giải pháp nằm ở **retrieval quality + citation UX + lesson scoping**, không nằm ở việc huấn luyện mô hình.
+- **Leveraging Ecosystem**: Tận dụng Gemini Flash giúp đội ngũ tập trung nguồn lực vào việc làm sạch dữ liệu và tối ưu Prompt Flow.
 
-Bỏ context AI20k sang một bên. Mô tả Quick Win của nhóm như một bài toán chung — không có chữ "học viên / coach / Discord". Vài ví dụ cho dễ hình dung:
-
-- "câu hỏi của user → câu trả lời kèm nguồn" → đây là bài Q&A có citation
-- "một đống văn bản lộn xộn → data có cấu trúc" → bài extraction
-- "bài nộp → nhận xét theo rubric" → bài rubric grading
-
-Dạng bài (the pattern) đó gần như chắc chắn đã có người làm ở ngành khác. Tìm ra dạng bài → tìm ra người đã giải nó.
-
-- **Quick Win của nhóm, viết lại thành 1 dạng bài chung (không có chữ domain)**: [...]
-- **Input → output thực chất là gì**: [...] → [...]
-- **Ràng buộc không bỏ được (lấy từ `00-context.md`)**: [...]
-
-## Quy trình 8 phút
-
-```text
-2 phút  — Bước 0: gọi tên dạng bài
-4 phút  — Phần A: deep research 4 tầng "ai giải dạng bài này rồi"
-2 phút  — Phần B: rút về 2–3 hướng khả thi, đánh dấu nguồn
-```
-
----
-
-## Phần A — Deep research: ai giải dạng bài này rồi, giải sao?
-
-Không phải gõ 1 câu vào AI rồi chép. Chạy 4 tầng, **tầng sau lấy kết quả tầng trước làm input**. Khung câu lệnh ở `prompts/04-find-solutions.md`.
-
-Câu hỏi phụ (tự trả lời — viết ra cái nhóm *tìm thấy*, không phải cái nhóm *đoán*):
-
-- Dạng bài này giống bài nào ở một ngành hoàn toàn khác?
-- Hướng nào AI gợi ý mà nhóm **không kiểm được nguồn** — vậy có nên tin không?
-- Một ca thất bại của người đi trước dạy nhóm tránh đúng điều gì?
-- Nhóm "đi từ mức mấy" — kế thừa được gì để khỏi bắt đầu từ 0?
-
-### Trả lời — điền theo 4 tầng
-
-| Tầng | Hỏi AI/web câu gì | Tìm được gì | Nguồn / 🧮 nếu là giả định |
-|---|---|---|---|
-| 1 · Map | "Dạng bài [X] thường giải bằng những hướng nào? 4–6 hướng, mỗi hướng khi nào nên dùng." | [...] | |
-| 2 · Tiền lệ | "Đội nào (ngành bất kỳ) đã làm [X] ở quy mô tương tự? Họ làm cách nào?" | [...] | |
-| 3 · Phản chứng | "Ca nào làm [X] thất bại? Nguyên nhân gốc là cách làm hay chuyện khác?" | [...] | |
-| 4 · Thu hẹp | "Với ràng buộc [budget nhỏ · có người review · cần citation], hướng nào khả thi cho pilot 6 tuần?" | [...] | |
-
----
-
-## Phần B — Rút về 2–3 hướng khả thi
-
-Câu hỏi phụ:
-
-- Hướng nào *kế thừa được nhiều nhất* từ người đã làm?
-- Hướng nào nghe hay nhưng nhóm **không có nguồn** để tin?
-
-### Trả lời
-
-| Hướng giải khả thi | Ai làm rồi (gần bài mình nhất) | Nguồn / 🧮 | Hợp ràng buộc `00-context`? |
-|---|---|---|---|
-| | | | Có / Không vì… |
-| | | | Có / Không vì… |
-| | | | Có / Không vì… |
-
-**"Đi từ 5 lên" — nhóm kế thừa cụ thể cái gì** (1–2 câu):
-
-```text
-[...]
-```
-
----
-
-## Phát hiện ban đầu
-
-Ghi nhanh 2–3 cái đáng chú ý nhất (chưa phải quyết định — quyết định ở file FINAL):
-
-- [...]
-- [...]
-- [...]
-
-## Câu hỏi mở (mang sang bước chốt)
-
-- [...]
-- [...]
-
----
-
-## Tổng kiểm tra trước khi sang `2-FINAL-solution.md`
-
-| Hạng mục | Xong? |
-|---|---|
-| Gọi được dạng bài trong 1 câu, không còn chữ domain | / |
-| Đủ 4 tầng deep research, tầng nào cũng có kết quả | / |
-| Mỗi kết quả có nguồn, hoặc đánh dấu 🧮 nếu là giả định | / |
-| Rút về 2–3 hướng + nói được "đi từ 5 lên" cái gì | / |
-
-Hàng nào chưa xong → quay lại Phần A, đừng sang bước chốt vội.
-
-Sau bước này, mở `2-FINAL-solution.md` — chốt Build/Buy/Boost/Partner + data & ai review + bản vẽ trực quan (đây là bản nộp của phase này).
-
-*Liên quan: handbook §A5 · `prompts/04-find-solutions.md` · `00-context.md`*
+## Non-goals (Phase này chưa phân tích)
+- Fine-tuning custom model chuyên biệt.
+- Agentic workflow đa bước phức tạp.
+- Thay thế hoàn toàn hệ thống LMS hiện có.
+- Autonomous tutoring (Gia sư tự hành hoàn toàn không có sự giám sát của Coach).
