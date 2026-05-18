@@ -1,10 +1,10 @@
 ---
-artifact: 7 — AI Pilot Plan core
-bai-tap: Pilot Plan — cam kết hai chiều: xin – hứa – đo – dừng
-phase: Double Diamond vòng 2 · ◇ giãn → ◆ siết (liệt kê hết rồi chốt gọn)
-time: ~10 phút (xem deck để biết khung giờ chính xác trong buổi)
-input: 02-solution/2-FINAL-solution.md · 00-context.md · prompts/06-pilot-plan-challenge.md
-nop-cuoi: Không — file trung gian (bản nộp ở 2-FINAL-pitch.md)
+artifact: "7 — AI Pilot Plan core"
+bai-tap: "Pilot Plan — cam kết hai chiều: xin – hứa – đo – dừng"
+phase: "Double Diamond vòng 2 · ◇ giãn → ◆ siết (liệt kê hết rồi chốt gọn)"
+time: "~10 phút (xem deck để biết khung giờ chính xác trong buổi)"
+input: "02-solution/2-FINAL-solution.md · 00-context.md · prompts/06-pilot-plan-challenge.md"
+nop-cuoi: "Không — file trung gian (bản nộp ở 2-FINAL-pitch.md)"
 ---
 
 # 1 — AI Pilot Plan core
