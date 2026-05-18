@@ -10,21 +10,26 @@
 
 ## 3. Bản vẽ trực quan (Sequence Prompt Flow)
 
-```mermaid
-sequenceDiagram
-    participant S as Học viên
-    participant T as AI Tutor (LMS)
-    participant V as Vector Database (Slide/PDF)
-    participant R as Re-ranker (Ranking Layer)
-    participant L as Gemini 2.5 Flash
-
-    S->>T: "Backpropagation là gì?"
-    T->>V: Semantic Search (Top-k candidates)
-    V-->>R: Trả về k chunks tiềm năng
-    R-->>T: Chọn context tốt nhất (Similarity + Metadata filtered)
-    T->>L: [System Prompt] + [Ranked Context]
-    L-->>T: "Backpropagation là... [Nguồn: Slide 5, trang 10]"
-    T->>S: Hiện câu trả lời + Ảnh chụp slide trích dẫn
+```text
+   Học viên (S)      AI Tutor (T)       Vector DB (V)      Re-ranker (R)     Gemini Flash (L)
+      |                    |                  |                  |                  |
+      | "Backprop là gì?"  |                  |                  |                  |
+      |------------------->|                  |                  |                  |
+      |                    | Semantic Search  |                  |                  |
+      |                    |----------------->|                  |                  |
+      |                    |                  | k chunks tiềm năng                  |
+      |                    |                  |----------------->|                  |
+      |                    |                  |                  | Chọn context tốt |
+      |                    |<------------------------------------| (Ranked)         |
+      |                    |                  |                  |                  |
+      |                    | [Prompt] + [Ranked Context]         |                  |
+      |                    |------------------------------------------------------->|
+      |                    |                  |                  |                  |
+      |                    |                  |                  | "Backprop là..." |
+      |                    |<-------------------------------------------------------|
+      |                    |                  |                  |                  |
+      | Hiện câu trả lời   |                  |                  |                  |
+      |<-------------------|                  |                  |                  |
 ```
 
 ## 4. Kiểm chứng
